@@ -1,6 +1,6 @@
 # Phase 11 — third-party MRs & integrations
 
-> **Context.** Step 11 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 11). Design sections: §5.2-§5.4, §6. This step depends on **p10-rocm** landing first.
+> **Context.** Step 11 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 11). Design sections: §5.2-§5.4, §6. This step depends on **p10-rocm** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Problem
@@ -10,7 +10,7 @@ devmm cannot yet consume ecosystem allocators as MRs nor install a devmm MR into
 The consume + provide arrows for CuPy, Numba, NumPy and rmm work, each `install()` is reversible, and composing both directions for one library is refused.
 
 ## Users & stakeholders
-Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`work/devmm-design.md`](../devmm-design.md).
+Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`development/devmm-design.md`](../../devmm-design.md).
 
 ## Success criteria
 - Composing a consume+provide pair for the same library raises; every `install()` returns an uninstaller/context manager that restores prior state, including on exception.

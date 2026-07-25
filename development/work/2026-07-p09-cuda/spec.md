@@ -1,6 +1,6 @@
 # Phase 9 — CUDA runtime & MRs [GPU]
 
-> **Context.** Step 09 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 9). Design sections: §4, §5.2. This step depends on **p08-runtimes-cpu** landing first.
+> **Context.** Step 09 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 9). Design sections: §4, §5.2. This step depends on **p08-runtimes-cpu** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Problem
@@ -10,7 +10,7 @@ devmm cannot allocate on NVIDIA GPUs, and GPU control-flow logic must be verifia
 A CUDA runtime and `CudaRuntimeMR`/`RmmMR` built on an injected `api`, with all control flow unit-tested on T0 and full round-trips on T2.
 
 ## Users & stakeholders
-Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`work/devmm-design.md`](../devmm-design.md).
+Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`development/devmm-design.md`](../../devmm-design.md).
 
 ## Success criteria
 - On T0 with a `FakeCudartApi`: alloc/free call sequences are exact; `async_alloc="auto"` selects `cudaMallocAsync` iff supported; every nonzero status maps to the right exception; `make_stream_wait` emits create->record->wait->destroy; `activate_device` restores on exception.

@@ -2,7 +2,7 @@
 
 The helpers stage host bytes in ctypes storage and move them through the
 runtime's `memcpy` primitive (design §3.5, §4.1). The ctypes lives here so
-the core domain model imports none of it (docs/style.md).
+the core domain model imports none of it (development/style.md).
 """
 
 from __future__ import annotations

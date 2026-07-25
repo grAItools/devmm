@@ -1,6 +1,6 @@
 # Phase 7 — export, Tensor & empty()/empty_like() (critical)
 
-> **Context.** Step 07 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 7). Design sections: §3.8, §7. This step depends on **p06-dlpack-abi** landing first.
+> **Context.** Step 07 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 7). Design sections: §3.8, §7. This step depends on **p06-dlpack-abi** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Problem
@@ -10,7 +10,7 @@ Nothing yet produces a DLPack capsule or a user-facing tensor; this is where mem
 `empty()`/`empty_like()` produce a `Tensor` that NumPy (and array-api-strict) consume zero-copy, with a deleter chain that never leaks or frees memory a consumer still holds.
 
 ## Users & stakeholders
-Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`work/devmm-design.md`](../devmm-design.md).
+Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`development/devmm-design.md`](../../devmm-design.md).
 
 ## Success criteria
 - For hypothesis (shape, dtype, policy) on CPU, `np.from_dlpack(t)` matches dtype/shape/values; padded layouts give byte-correct strides and mutation round-trips (genuine zero-copy).

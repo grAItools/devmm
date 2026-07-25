@@ -1,6 +1,6 @@
 # Plan — Phase 0 — Scaffold delta & CI skeleton
 
-> **Context.** Step 00 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 0). Design sections: §2. This is the first step; no prior step is required.
+> **Context.** Step 00 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 0). Design sections: §2. This is the first step; no prior step is required.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

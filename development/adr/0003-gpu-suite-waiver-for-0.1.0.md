@@ -9,7 +9,7 @@ T3-only waiver clause.
 ## Context
 
 The 0.1.0 release gate
-([`work/devmm-implementation-plan.md`](../../work/devmm-implementation-plan.md),
+([`development/devmm-implementation-plan.md`](../devmm-implementation-plan.md),
 Phase 12) requires:
 
 - **Gate 2 (T2)**: the CUDA GPU job green — the MR conformance suite over
@@ -71,7 +71,7 @@ term above. ROCm (T3) remains unexecuted.
   `torch` 2.11.0+cu128, `numba` 0.66.0 + `numba-cuda` 0.30.4, `filecheck` 1.0.3.
   Numba's JIT toolchain aligned on the cu12 wheels (`nvidia-cuda-nvcc-cu12` /
   `nvidia-nvjitlink-cu12` both 12.8.93, `CUDA_HOME` unset) — see
-  [`docs/testing.md`](../testing.md#running-the-cuda-gpu-suite-on-hardware).
+  [`development/testing.md`](../testing.md#running-the-cuda-gpu-suite-on-hardware).
 - **Result**: `tests/test_cuda_gpu.py` + `tests/test_integrations_gpu.py` —
   **41 passed, 1 skipped** (the stream-race misorder canary is best-effort and
   did not manifest). Reproduce with `make test-gpu-cuda`.

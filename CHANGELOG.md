@@ -11,8 +11,17 @@ and this project adheres to
 ### Added
 
 - `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
-  suite, with the setup recipe in [`docs/testing.md`](docs/testing.md#running-the-cuda-gpu-suite-on-hardware).
-  First hardware run recorded in [ADR 0003](docs/adr/0003-gpu-suite-waiver-for-0.1.0.md).
+  suite, with the setup recipe in [`development/testing.md`](development/testing.md#running-the-cuda-gpu-suite-on-hardware).
+  First hardware run recorded in [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
+
+### Changed
+
+- Repository layout: the agent-facing docs, ADRs and per-feature work units moved
+  from `docs/` and `work/` into `development/`, and `docs/` is now reserved for
+  user documentation (`docs/api.md`). Harness updated to template v0.6.0, which
+  adds `report.md` per work unit, a decision register in
+  [`development/adr/README.md`](development/adr/README.md), a
+  [glossary](development/glossary.md), and role playbook skills.
 
 ### Fixed
 
@@ -30,7 +39,7 @@ allocating and managing device memory across CPU, CUDA and ROCm, exporting
 every allocation as a DLPack ≥ 1.0 producer.
 
 - GPU hardware test suites (CUDA T2, ROCm T3) are **waived for this release**
-  per [ADR 0003](docs/adr/0003-gpu-suite-waiver-for-0.1.0.md): no GPU runner
+  per [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md): no GPU runner
   has executed them yet, so GPU code paths are validated only through the
   fake-API suites on CPU-only CI. The suites ship skip-gated behind the
   `gpu_cuda`/`gpu_rocm` markers (`DEVMM_GPU=cuda|rocm` opts in).

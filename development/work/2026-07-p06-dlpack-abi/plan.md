@@ -1,6 +1,6 @@
 # Plan — Phase 6 — DLPack ABI mirrors & compiled oracle
 
-> **Context.** Step 06 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 6). Design sections: §7.1. This step depends on **p05-buffer-registry** landing first.
+> **Context.** Step 06 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 6). Design sections: §7.1. This step depends on **p05-buffer-registry** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

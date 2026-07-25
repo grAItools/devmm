@@ -1,6 +1,6 @@
 # Phase 5 — buffer & registry
 
-> **Context.** Step 05 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 5). Design sections: §3.4, §3.5. This step depends on **p04-cpu-mrs** landing first.
+> **Context.** Step 05 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 5). Design sections: §3.4, §3.5. This step depends on **p04-cpu-mrs** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Problem
@@ -10,7 +10,7 @@ Raw pointers from an MR have no ownership, lifetime safety net, or default-selec
 `DeviceBuffer` owns an allocation with a GC safety net and idempotent free, and the registry resolves a per-device current MR with contextvar scoping.
 
 ## Users & stakeholders
-Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`work/devmm-design.md`](../devmm-design.md).
+Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`development/devmm-design.md`](../../devmm-design.md).
 
 ## Success criteria
 - `free()` deallocates exactly once on the allocation stream by default (explicit stream when given); a second `free()` is a no-op; use-after-free raises.

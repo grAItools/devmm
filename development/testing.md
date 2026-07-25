@@ -6,6 +6,20 @@
 - **Fast loop**: `make test` — must finish in <60s. Add slow suites under
   `make test-all`.
 
+## Reading gate output
+
+- **Passed counts may only grow.** A drop in passed tests that the diff
+  doesn't explain line-by-line (an intentional, declared removal) means:
+  stop, don't commit, report the failure verbatim — the full failure block,
+  not a summary.
+- **Any new skip is a finding to explain,** in the feature's `report.md`,
+  not to ignore.
+- **Never narrow the gate to make it pass.** No `-x`, `-k`, `--ignore`,
+  no marker edits, no deleted or weakened assertions. If you cannot go
+  green within your task's scope, report honestly and stop.
+- The GPU suites are the one sanctioned exception: they skip by design off
+  hardware (`development/adr/0003`), so their skips are expected, not findings.
+
 ## Layering
 
 The CPU memory resources make the **whole DLPack protocol testable without a

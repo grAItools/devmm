@@ -1,6 +1,6 @@
 # Plan — Phase 1 — dtypes & device
 
-> **Context.** Step 01 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 1). Design sections: §3.1, §3.7. This step depends on **p00-scaffold** landing first.
+> **Context.** Step 01 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 1). Design sections: §3.1, §3.7. This step depends on **p00-scaffold** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

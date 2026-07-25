@@ -1,6 +1,6 @@
 # Plan — Phase 3 — stream, memory resource & recording fixture
 
-> **Context.** Step 03 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 3). Design sections: §3.2, §3.3. This step depends on **p02-layout** landing first.
+> **Context.** Step 03 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 3). Design sections: §3.2, §3.3. This step depends on **p02-layout** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

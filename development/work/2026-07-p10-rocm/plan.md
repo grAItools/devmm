@@ -1,6 +1,6 @@
 # Plan — Phase 10 — ROCm runtime & MRs [GPU]
 
-> **Context.** Step 10 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 10). Design sections: §4.2, §5.3. This step depends on **p09-cuda** landing first.
+> **Context.** Step 10 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 10). Design sections: §4.2, §5.3. This step depends on **p09-cuda** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

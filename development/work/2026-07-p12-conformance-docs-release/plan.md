@@ -1,6 +1,6 @@
 # Plan — Phase 12 — public conformance, docs & release gate
 
-> **Context.** Step 12 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 12). Design sections: §9, §10. This step depends on **p11-integrations** landing first.
+> **Context.** Step 12 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 12). Design sections: §9, §10. This step depends on **p11-integrations** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

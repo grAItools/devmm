@@ -1,6 +1,6 @@
 # Phase 3 — stream, memory resource & recording fixture
 
-> **Context.** Step 03 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 3). Design sections: §3.2, §3.3. This step depends on **p02-layout** landing first.
+> **Context.** Step 03 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 3). Design sections: §3.2, §3.3. This step depends on **p02-layout** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Problem
@@ -10,7 +10,7 @@ There is no allocation interface and no test double to exercise allocator behavi
 The `DeviceMemoryResource` ABC, `Stream`/`CpuStream`, the adaptor stack, and a `RecordingMemoryResource` fixture exist and are self-tested.
 
 ## Users & stakeholders
-Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`work/devmm-design.md`](../devmm-design.md).
+Python developers building on devmm (this phase's consumers are the later phases and the test suite) and the grAItools maintainers who sign off against [`development/devmm-design.md`](../../devmm-design.md).
 
 ## Success criteria
 - `RecordingMemoryResource` produces deterministic fake pointers and detects double-free, foreign-free and size-mismatch.

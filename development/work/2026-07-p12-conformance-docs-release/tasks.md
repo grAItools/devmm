@@ -19,5 +19,5 @@ one is verified.
 ## Gate & handoff
 - [x] Update the public-API snapshot: + `testing.mr_conformance`, `testing.dlpack_conformance` (public).
 - [x] Update `tests/traceability.md` for the contracts covered here.
-- [x] Phase gate green (Release gate green; tag `v0.1.0`.). T0 legs green locally (`make release-gate`); T2/T3 run under the waiver in `docs/adr/0003-gpu-suite-waiver-for-0.1.0.md` (needs maintainer sign-off); tagging `v0.1.0` is the orchestrator's step.
+- [x] Phase gate green (Release gate green; tag `v0.1.0`.). T0 legs green locally (`make release-gate`); T2/T3 run under the waiver in `development/adr/0003-gpu-suite-waiver-for-0.1.0.md` (needs maintainer sign-off); tagging `v0.1.0` is the orchestrator's step.
 - [x] Hand off to `/verify` (Reviewer) before the next step.

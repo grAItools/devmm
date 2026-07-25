@@ -1,6 +1,6 @@
 # Plan — Phase 4 — CPU memory resources & conformance suite
 
-> **Context.** Step 04 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 4). Design sections: §5.1. This step depends on **p03-stream-memory-resource** landing first.
+> **Context.** Step 04 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 4). Design sections: §5.1. This step depends on **p03-stream-memory-resource** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions

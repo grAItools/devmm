@@ -1,6 +1,6 @@
 # Plan — Phase 9 — CUDA runtime & MRs [GPU]
 
-> **Context.** Step 09 of the devmm v0.1 build. Authoritative spec: [`work/devmm-design.md`](../devmm-design.md); build order: [`work/devmm-implementation-plan.md`](../devmm-implementation-plan.md) (Phase 9). Design sections: §4, §5.2. This step depends on **p08-runtimes-cpu** landing first.
+> **Context.** Step 09 of the devmm v0.1 build. Authoritative spec: [`development/devmm-design.md`](../../devmm-design.md); build order: [`development/devmm-implementation-plan.md`](../../devmm-implementation-plan.md) (Phase 9). Design sections: §4, §5.2. This step depends on **p08-runtimes-cpu** landing first.
 > The overall v0.1 goals, non-goals and release gate live in the design doc and implementation plan; this folder is scoped to a single phase.
 
 ## Architecture decisions
