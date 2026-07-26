@@ -18,6 +18,14 @@
 #
 # See .agents/README.md for the single-source-of-truth rationale.
 
+# jq is a hard requirement of the PreToolUse Bash guard, not a convenience: it
+# parses the tool input, and the guard fails closed, so without jq every Bash
+# call is denied — including the one that would install it. Report that here, at
+# session start, instead of letting the first tool call fail opaquely. Warn only:
+# a missing jq must not abort the uv bootstrap below.
+command -v jq >/dev/null 2>&1 || \
+	echo "ensure-toolchain: WARNING — jq not found. The PreToolUse Bash guard denies every command without it; install jq (apt-get install jq / brew install jq). See development/tool-bootstrap.md." >&2
+
 command -v uv >/dev/null 2>&1 && exit 0
 
 # A prior install may sit in $HOME/.local/bin without being on this shell's PATH yet.

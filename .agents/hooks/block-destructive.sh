@@ -11,4 +11,12 @@
 #     .opencode/opencode.jsonc restate these patterns by hand — keep in sync.
 #
 # See .agents/README.md for the single-source-of-truth rationale.
-grep -qE 'rm -rf|push --force|reset --hard|DROP TABLE' && exit 2 || exit 0
+# The matched pattern goes to stderr: a bare `exit 2` reaches the agent as an
+# unexplained refusal, which it answers by rewording and retrying the same
+# command. Naming the pattern makes the refusal actionable in one turn.
+match=$(grep -oE 'rm -rf|push --force|reset --hard|DROP TABLE' | head -n 1)
+if [ -n "$match" ]; then
+	echo "block-destructive: refused — matches the deny-list pattern '$match'." >&2
+	exit 2
+fi
+exit 0

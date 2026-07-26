@@ -7,8 +7,12 @@ allocation strategies, and exposes every allocation as a zero-copy
 **DLPack ≥ 1.0** producer consumable by any Array-API library (NumPy, CuPy,
 PyTorch, JAX). Zero required dependencies; `ctypes` only.
 
-The authoritative design is [`development/devmm-design.md`](development/devmm-design.md);
-the API reference with executable examples is [`docs/api.md`](docs/api.md).
+The authoritative design is
+[`development/devmm-design.md`](https://github.com/grAItools/devmm/blob/main/development/devmm-design.md);
+the API reference with executable examples is
+[`docs/api.md`](https://github.com/grAItools/devmm/blob/main/docs/api.md).
+(Absolute links: this file is also the PyPI project page, where relative
+in-repo paths do not resolve.)
 
 ## Usage
 

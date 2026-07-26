@@ -47,7 +47,14 @@ phase boundary.
 - When a decision exceeds your authority — loosening a test tolerance
   or assertion, adding a dependency, changing behaviour the spec froze —
   write a `DECISION-PENDING:` line in `report.md` and stop. Do not
-  resolve it locally.
+  resolve it locally. **You also own its register row**: append the
+  matching `pending` row to the table in `development/adr/README.md` in
+  the same change as the marker, then stop. You are the only role that
+  can — the Reviewer is read-only and the Architect and Product Owner may
+  not write outside the feature directory — and the Reviewer counts a
+  marker with no row as a defect. Appending that one row is the sole
+  sanctioned exception to leaving `development/` alone; flip its Status
+  once the human answers.
 - Work **one phase at a time**. Do not begin phase N+1 until phase N's
   tests pass and its `tasks.md` boxes are ticked.
 - Write the test **first** when the plan calls for behaviour change —
@@ -62,15 +69,24 @@ phase boundary.
 - Never silently skip, disable, or `@ignore` a failing test. If a test
   must be skipped, draft an ADR under `development/adr/` and ask before
   proceeding.
-- When reading gate output: passed counts may only grow. A drop you
-  cannot attribute to your own intentional, declared test removal means
-  stop, don't commit, and report the failure verbatim. Never add
+- When reading gate output, follow
+  [`development/testing.md`](../../development/testing.md#reading-gate-output) —
+  it is authoritative and names this project's sanctioned skips (the
+  `DEVMM_GPU` suites skip by design off hardware, so they are not
+  findings). In short: passed counts may only grow; a drop you cannot
+  attribute to your own intentional, declared test removal means stop,
+  don't commit, and report the failure verbatim; never add
   `-x`/`-k`/`--ignore`-style narrowing, or edit markers or assertions,
-  to make the gate pass. Any new skip is a finding to explain in
-  `report.md`, not to ignore.
+  to make the gate pass; any *new* skip is a finding to explain in
+  `report.md`.
 - Never edit anything under `*/generated/`.
 - Never run destructive Git (`push --force`, `reset --hard origin/*`,
   history rewrites on shared branches).
+- `scratch.md` belongs to every role, not to you: **append** to it with
+  `Edit`, never replace it with `Write`. Overwriting it destroys spike
+  findings and Architect hand-back notes, and it is gitignored, so what
+  you clobber is gone. Use `Write` only to create it when it does not
+  exist yet.
 - If you discover the plan is wrong or missing a phase, stop and hand
   back to the Architect with a 2-3 sentence note in `scratch.md`. Do
   not silently re-plan.

@@ -17,11 +17,24 @@ and this project adheres to
 ### Changed
 
 - Repository layout: the agent-facing docs, ADRs and per-feature work units moved
-  from `docs/` and `work/` into `development/`, and `docs/` is now reserved for
-  user documentation (`docs/api.md`). Harness updated to template v0.6.0, which
-  adds `report.md` per work unit, a decision register in
+  from `docs/` and `work/` into `development/`; `docs/` is now reserved for user
+  documentation (`docs/api.md`).
+- `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
+  project page as well as on GitHub.
+- Agent harness updated to copier template v0.6.0: adds `report.md` per work
+  unit, a decision register in
   [`development/adr/README.md`](development/adr/README.md), a
   [glossary](development/glossary.md), and role playbook skills.
+- `development/tool-bootstrap.md`: `jq` is documented as required (not merely
+  standard) when working through Claude Code — the `PreToolUse` Bash guard
+  parses tool input with it and fails closed.
+
+### Fixed
+
+- `.agents/hooks/block-destructive.sh` names the deny-list pattern it matched on
+  stderr, and the `PreToolUse` Bash guard explains each refusal instead of
+  exiting 2 silently — a missing `jq` previously denied every Bash call, giving
+  no indication why and no way to recover in-session.
 
 ### Fixed
 

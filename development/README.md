@@ -2,10 +2,16 @@
 
 Everything agents and developers need to work on this repo: conventions,
 decisions, and the per-feature work-document lifecycle. This tree is
-**repo-internal** — never published, never linked from a documentation site.
-User-facing documentation, if the project has any, lives in `docs/` (kept for
-that purpose alone, the way `src/` is kept for sources) and is written for
-readers, not rewritten from these files mechanically.
+**repo-internal**: it is never rendered to a documentation site and nothing
+here is part of the public API. It is not secret, though — the sdist ships the
+whole repo, so these files travel with `devmm-<version>.tar.gz` (the *wheel*
+carries `src/devmm` alone, enforced by
+`tests/test_packaging.py::test_wheel_packages_only_devmm`). Write accordingly:
+no credentials, no per-developer paths.
+
+User-facing documentation lives in `docs/` (kept for that purpose alone, the
+way `src/` is kept for sources) and is written for readers, not rewritten from
+these files mechanically.
 
 | File / folder | What |
 | --- | --- |
@@ -18,18 +24,17 @@ readers, not rewritten from these files mechanically.
 | [`adr/`](adr/) | architecture decision records (append-only) + the decision register |
 | `work/<YYYY-MM>-<slug>/` | one folder per feature: `spec.md` / `plan.md` / `tasks.md` / `report.md` (+ gitignored `scratch.md`) |
 
-Scaffold markers, used consistently across these files (and the example
-`work/` unit):
+Notation used across these files. The template's `_Fill in: …_` scaffold
+blocks are all replaced — every document above carries real devmm content —
+so only two conventions are live, and they apply to documents you add
+(a new ADR, a new `work/` unit):
 
-- `_Fill in: …_` — a block for you to replace with real content, deleting
-  the marker. `rg 'Fill in:' development/` lists what is still scaffold.
 - `<placeholder>` — inline: replace the bracketed text, keep what's around
   it. The brackets are never given backticks of their own, and they stay
   bare inside a backticked path too (`work/<YYYY-MM>-<slug>/`). That is the
-  form the role subagents emit in their output formats, so a scaffold and a
-  freshly written document look alike — at the price of a Markdown preview
-  swallowing a bare `<word>` as an unknown HTML tag, which these
-  read-as-text files accept.
+  form the role subagents emit in their output formats — at the price of a
+  Markdown preview swallowing a bare `<word>` as an unknown HTML tag, which
+  these read-as-text files accept.
 - `> blockquote` — a durable note about how the document itself works;
   it stays.
 

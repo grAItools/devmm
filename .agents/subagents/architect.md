@@ -77,7 +77,9 @@ Produce `plan.md` and mirror it into a checkbox `tasks.md` in the same
 - `scratch.md` belongs to every role, not to you: **append** to it with
   `Edit`, never replace it with `Write`. Overwriting it destroys spike
   findings and Developer hand-back notes, and it is gitignored, so what
-  you clobber is gone.
+  you clobber is gone. Use `Write` only to create it when it does not
+  exist yet — the file is nobody's deliverable, so whoever needs it
+  first makes it.
 
 ## Output format
 

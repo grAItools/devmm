@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "S=\"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/block-destructive.sh\"; [ -r \"$S\" ] || exit 2; c=$(jq -r '.tool_input.command // empty') || exit 2; [ -n \"$c\" ] || exit 2; printf '%s' \"$c\" | sh \"$S\""
+            "command": "S=\"${CLAUDE_PROJECT_DIR:-.}/.agents/hooks/block-destructive.sh\"; [ -r \"$S\" ] || { echo \"PreToolUse: $S missing or unreadable — denying Bash.\" >&2; exit 2; }; command -v jq >/dev/null 2>&1 || { echo 'PreToolUse: jq not found, so the destructive-command guard cannot read the tool input — denying Bash. Install jq (apt-get install jq / brew install jq) from a shell outside the agent, then retry.' >&2; exit 2; }; c=$(jq -r '.tool_input.command // empty') || { echo 'PreToolUse: jq could not parse the hook payload — denying Bash.' >&2; exit 2; }; [ -n \"$c\" ] || { echo 'PreToolUse: hook payload carried no .tool_input.command — denying Bash.' >&2; exit 2; }; printf '%s' \"$c\" | sh \"$S\""
           }
         ]
       }

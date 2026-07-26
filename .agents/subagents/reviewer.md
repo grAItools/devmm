@@ -61,11 +61,18 @@ top of the verdict rules below, which it never overrides.
   `report.md`, or the body of an existing ADR is an automatic MAJOR
   defect unless the plan explicitly called for it. The two registers
   have their own scope contracts instead: a decision-register row must
-  pair with a `DECISION-PENDING:` line in this diff, and a new
+  pair with an escalation marker in this diff *unless* its Source is an
+  ADR or a direct human grant (both are sanctioned marker-less rows —
+  see `development/adr/README.md`), and a new
   `development/glossary.md` entry must match a term in this feature's
   reviewed spec **Glossary** section — a glossary edit with no matching
   spec term, or any rename or meaning change of an existing entry, is
   out of scope mid-feature (MAJOR).
+- **A change with no work unit** — a harness or tooling PR with no
+  `development/work/<slug>/` directory — is reviewed on the axes that
+  apply (quality, gate, honesty of the PR description). The spec- and
+  plan-conformance axes and both register contracts are `n/a`, not
+  failures; do not manufacture defects from their absence.
 - **Never trust the Developer's narrative.** Re-run the gate yourself;
   re-derive every claim you can check (line numbers, test names,
   measured values) instead of quoting the hand-off summary.
@@ -108,12 +115,19 @@ top of the verdict rules below, which it never overrides.
   4. **Report honesty** — `report.md` must match the code. Hunt for
      *undeclared* deviations: requirements silently skipped,
      reinterpreted, or "improved". An inaccurate report claim is a
-     defect even when the code is correct. Every `DECISION-PENDING:`
-     line **added by this diff** must come with a row in the decision
+     defect even when the code is correct. Every escalation marker
+     **added by this diff** must come with a row in the decision
      register (`development/adr/README.md`) in the same change; markers in
      already-merged reports are history, judged by the register alone.
+     A marker counts only on its own line inside a
+     `development/work/*/report.md` — the colon form quoted in these
+     instructions, `AGENTS.md`, the PR template or the harness guide is
+     documentation, so check report files, not the whole tree.
 - Run the project's verification gate. A failing gate is an automatic
-  NEEDS-WORK with the failure cited verbatim. When reading gate output:
+  NEEDS-WORK with the failure cited verbatim. Read the output per
+  [`development/testing.md`](../../development/testing.md#reading-gate-output),
+  which is authoritative and names this project's sanctioned skips (the
+  `DEVMM_GPU` suites skip by design off hardware — not defects). In short:
   passed counts may only grow (a drop the diff doesn't explain is a
   defect); any *new* skip is a defect to explain, not to ignore; any
   `-x`/`-k`/`--ignore`-style narrowing or marker/assertion edit that

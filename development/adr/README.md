@@ -54,13 +54,27 @@ feature's `report.md`) or that a human granted outside an ADR (a tolerance, a
 pin, a one-line operational fact). Rows are appended and their Status flipped
 in place (`pending` → `accepted` / `rejected`); nothing else is edited.
 
-Contract: every `DECISION-PENDING:` line lands in the same PR as its register
-row. After merge the report freezes, so the marker line stays as history and
+Contract: every escalation marker lands in the same PR as its register row.
+After merge the report freezes, so the marker line stays as history and
 **this register alone** records the outcome — to see what is still open, scan
 the table for `pending` rows, not the reports. The reviewer checks the
-contract per change: a `DECISION-PENDING:` line in the diff without a row
-here is a defect. (The marker is the colon form, `DECISION-PENDING:`;
-mentions of the token without the colon are prose, not markers.)
+contract per change: a marker added in the diff without a row here is a defect.
+
+A marker is the colon form **on its own line inside a
+`development/work/*/report.md`**, under that report's "Decisions escalated"
+heading. Location is what makes it a marker, not the text: this file, the role
+subagents, `AGENTS.md`, the PR template and the harness guide all quote the
+colon form as documentation, and a form-only test would flag every one of them
+while burying a real escalation among the quotes. Scan report files, not the
+whole tree:
+
+```sh
+git diff --unified=0 -- 'development/work/*/report.md' | grep -E '^\+.*DECISION-PENDING:'
+```
+
+The register row is the **Developer's** to add, in the same change as the
+marker — see `.agents/subagents/developer.md`. Rows whose Source is an ADR or a
+direct human grant have no marker by construction, and are equally valid.
 
 | ID | Date | Decision | Status | Source | Evidence |
 |---|---|---|---|---|---|
