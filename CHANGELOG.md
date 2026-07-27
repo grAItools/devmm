@@ -21,10 +21,15 @@ and this project adheres to
   documentation (`docs/api.md`).
 - `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
   project page as well as on GitHub.
-- Agent harness updated to copier template v0.6.0: adds `report.md` per work
-  unit, a decision register in
-  [`development/adr/README.md`](development/adr/README.md), a
-  [glossary](development/glossary.md), and role playbook skills.
+- Agent harness updated to copier template `v0.6.0-3-g1802347`: adds `report.md`
+  per work unit, a decision register in
+  [`development/adr/README.md`](development/adr/README.md), and a
+  [glossary](development/glossary.md). The template's simplification wave drops
+  eleven copier questions (`license`, `mode`, `pr_merge_strategy`, the
+  `include_example_*` gates and others), folds the four role playbook skills into
+  their subagent files leaving `design-principles` as the only skill, and
+  replaces the per-type hand-back markers with one `HANDBACK(<kind>):`
+  convention.
 - `development/tool-bootstrap.md`: `jq` is documented as required (not merely
   standard) when working through Claude Code — the `PreToolUse` Bash guard
   parses tool input with it and fails closed.

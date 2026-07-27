@@ -53,7 +53,7 @@
   "formatter": {
     // Disable the built-in formatter for this language so we don't double-format.
     "ruff": { "disabled": true },
-    "devmm-fmt": {
+    "project-fmt": {
       "command": ["sh", "scripts/fmt-file.sh", "$FILE"],
       "extensions": [".py", ".pyi"]
     }
