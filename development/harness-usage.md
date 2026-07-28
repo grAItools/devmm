@@ -46,8 +46,14 @@ The five subagents and their access:
 | `product-owner` | yes     | no                             | author `spec.md`; stop before planning          |
 | `architect`     | yes     | no                             | author `plan.md` + `tasks.md`; stop before code |
 | `developer`     | yes     | yes                            | implement phase-by-phase, verify, tick tasks    |
-| `reviewer`      | no      | read-only + verify/test/lint   | GO / NEEDS-WORK verdict, file:line defects      |
+| `reviewer`      | no      | read-only + verify/test/lint\* | GO / NEEDS-WORK verdict, file:line defects      |
 | `explorer`      | no      | read-only search/git           | "where is X / how does Y work" summaries        |
+
+\* The Writes?/Bash? columns are the roles' *contracts*. They are enforced by
+the `permission:` map only under OpenCode; Claude Code ignores that key and
+honours the `tools:` list alone (see [`.agents/README.md`](../.agents/README.md)),
+so under Claude Code the read-only roles are bounded by instruction, not by the
+harness. The `PreToolUse` deny-list still applies to every role.
 
 Subagents cannot spawn subagents, so a role that needs something run
 outside itself stops mid-phase and **hands back**: the Product Owner
@@ -75,8 +81,11 @@ Claude Code only). You cannot prompt around the hooks:
   edited file after every write.
 - **PreToolUse (`Bash`)** hard-blocks `rm -rf`, `push --force`, `reset --hard`,
   `DROP TABLE` (exit 2) via [`.agents/hooks/block-destructive.sh`](../.agents/hooks/block-destructive.sh).
-- **Stop** runs `make verify` before the agent is allowed to stop;
-  non-zero blocks the stop. This is why "done" means "the gate is green".
+- **Stop** runs `make verify` before the agent is allowed to stop; a failing
+  gate exits 2 and blocks the stop. This is why "done" means "the gate is
+  green". Its skip paths (no JSON parser, `uv` unavailable) exit 1 instead —
+  visible to you, but **non-blocking**, so on a host missing those the session
+  can end without the gate having run. CI is the backstop.
 
 Permissions allowlist the build tool, read-only git (`status/diff/log/show`),
 and `rg/ls/cat/head/tail`; destructive operations are denied.

@@ -114,7 +114,11 @@ fix before the next push.
   `development/work/<slug>/` directory — is reviewed on the axes that
   apply (quality, gate, honesty of the PR description). The spec- and
   plan-conformance axes and both register contracts are `n/a`, not
-  failures; do not manufacture defects from their absence.
+  failures; do not manufacture defects from their absence. The scope
+  check still applies, but judge it against the PR's stated purpose
+  rather than a plan: a repo-layout or harness change may legitimately
+  touch every `development/work/` directory at once, and that is only a
+  defect if the description does not account for it.
 - **Never trust the Developer's narrative.** Re-run the gate yourself;
   re-derive every claim you can check (line numbers, test names,
   measured values) instead of quoting the hand-off summary.

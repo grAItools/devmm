@@ -69,17 +69,24 @@ while burying a real escalation among the quotes. Scan report files, not the
 whole tree:
 
 ```sh
-git diff --unified=0 -- 'development/work/*/report.md' | grep -E '^\+.*DECISION-PENDING:'
+git diff --unified=0 "$(git merge-base origin/main HEAD)"...HEAD \
+  -- 'development/work/*/report.md' | grep -E '^\+.*DECISION-PENDING:'
 ```
 
-The register row is the **Developer's** to add, in the same change as the
-marker — see `.agents/subagents/developer.md`. Rows whose Source is an ADR or a
-direct human grant have no marker by construction, and are equally valid.
+The revision range is load-bearing: a bare `git diff` compares the worktree to
+the index, so on a committed branch it inspects nothing and the check passes
+whatever the diff contains.
+
+The register row is added by the **caller servicing the hand-back** — `/build`
+step 5, which puts the question to the user and appends the row in the same
+change as the marker. The Developer writes the marker and stops; it does not
+append the row itself. Rows whose Source is an ADR or a direct human grant have
+no marker by construction, and are equally valid.
 
 | ID | Date | Decision | Status | Source | Evidence |
 |---|---|---|---|---|---|
-| 2026-07-p12.1 | 2026-07-17 | Waive the T2 (CUDA) and T3 (ROCm) hardware gates for the 0.1.0 release; CPU CI plus the fake-api suites stand in. Maintainer sign-off extended the p12 spec's T3-only clause to T2. | accepted | [ADR 0003](0003-gpu-suite-waiver-for-0.1.0.md) | `0900acf` |
-| 2026-07-p12.2 | 2026-07-17 | Coverage thresholds for the release gate: ≥ 90% overall, ≥ 95% on `devmm._core` + `devmm._dlpack`, enforced by the `gate-coverage` CI leg. | accepted | [`development/testing.md`](../testing.md#coverage-targets) | `97cc5c9` |
+| 2026-07-p12-conformance-docs-release.1 | 2026-07-17 | Waive the T2 (CUDA) and T3 (ROCm) hardware gates for the 0.1.0 release; CPU CI plus the fake-api suites stand in. Maintainer sign-off extended the p12 spec's T3-only clause to T2. | accepted | [ADR 0003](0003-gpu-suite-waiver-for-0.1.0.md) | `0900acf` |
+| 2026-07-p12-conformance-docs-release.2 | 2026-07-17 | Coverage thresholds for the release gate: ≥ 90% overall, ≥ 95% on `devmm._core` + `devmm._dlpack`, enforced by the `gate-coverage` CI leg. | accepted | [`development/testing.md`](../testing.md#coverage-targets) | `97cc5c9` |
 
 (ID = `<feature-slug>.<k>`, e.g. `2026-07-user-auth.1`. Source = the report
 or ADR that raised it. Evidence = the PR/commit that settled it.)

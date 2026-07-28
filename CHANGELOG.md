@@ -37,11 +37,12 @@ and this project adheres to
 
 - Claude Code hooks no longer depend on `jq` alone: they read their payloads via
   `.agents/hooks/hook-input.sh` (`jq`, then `python3`) and branch on its exit
-  code. Previously a host without `jq` had every Bash call denied with no
-  explanation and no in-session way to recover, the `Stop` hook's
-  `stop_hook_active` loop guard silently defeated, and format-on-edit silently
-  disabled. With neither parser present the Bash guard still fails closed, now
-  naming the remedy, and `SessionStart` warns before the first denial.
+  code. Previously, on a host without `jq`, the destructive-command guard failed
+  **open** — the pipeline's exit status was the matcher's, so every Bash call was
+  allowed through unchecked — the `Stop` hook's `stop_hook_active` loop guard was
+  silently defeated, and format-on-edit silently no-opped. The Bash guard now
+  fails closed and names the remedy, and `SessionStart` warns when no parser is
+  present.
 - `integrations.numba`: `DevmmEMMPlugin` passes the device pointer as a
   `ctypes.c_void_p`, the only type numba-cuda ≥ 0.30 converts to a driver
   pointer.

@@ -80,14 +80,9 @@ phase boundary.
 - When a decision exceeds your authority — loosening a test tolerance
   or assertion, adding a dependency, changing behaviour the spec froze —
   write a `DECISION-PENDING:` line in `report.md` and stop. Do not
-  resolve it locally. **You also own its register row**: append the
-  matching `pending` row to the table in `development/adr/README.md` in
-  the same change as the marker, then stop. You are the only role that
-  can — the Reviewer is read-only and the Architect and Product Owner may
-  not write outside the feature directory — and the Reviewer counts a
-  marker with no row as a defect. Appending that one row is the sole
-  sanctioned exception to leaving `development/` alone; flip its Status
-  once the human answers.
+  resolve it locally, and do not add the register row yourself — the
+  caller does that when it services the hand-back (`/build` step 5), so
+  the marker and its row land in the same change.
 - Work **one phase at a time**. Do not begin phase N+1 until phase N's
   tests pass and its `tasks.md` boxes are ticked.
 - Write the test **first** when the plan calls for behaviour change —
