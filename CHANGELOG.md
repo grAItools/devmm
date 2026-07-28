@@ -21,7 +21,7 @@ and this project adheres to
   documentation (`docs/api.md`).
 - `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
   project page as well as on GitHub.
-- Agent harness updated to copier template `v0.6.0-4-gfe487cc`: adds `report.md`
+- Agent harness updated to copier template `v0.7.0`: adds `report.md`
   per work unit, a decision register in
   [`development/adr/README.md`](development/adr/README.md), and a
   [glossary](development/glossary.md). The template's simplification wave drops
