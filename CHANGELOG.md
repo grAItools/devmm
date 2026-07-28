@@ -21,7 +21,7 @@ and this project adheres to
   documentation (`docs/api.md`).
 - `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
   project page as well as on GitHub.
-- Agent harness updated to copier template `v0.6.0-3-g1802347`: adds `report.md`
+- Agent harness updated to copier template `v0.6.0-4-gfe487cc`: adds `report.md`
   per work unit, a decision register in
   [`development/adr/README.md`](development/adr/README.md), and a
   [glossary](development/glossary.md). The template's simplification wave drops
@@ -30,19 +30,18 @@ and this project adheres to
   their subagent files leaving `design-principles` as the only skill, and
   replaces the per-type hand-back markers with one `HANDBACK(<kind>):`
   convention.
-- `development/tool-bootstrap.md`: `jq` is documented as required (not merely
-  standard) when working through Claude Code — the `PreToolUse` Bash guard
-  parses tool input with it and fails closed.
+- `development/tool-bootstrap.md`: records the Claude Code hooks' JSON-parser
+  requirement — `jq`, or `python3` as the fallback.
 
 ### Fixed
 
-- `.agents/hooks/block-destructive.sh` names the deny-list pattern it matched on
-  stderr, and the `PreToolUse` Bash guard explains each refusal instead of
-  exiting 2 silently — a missing `jq` previously denied every Bash call, giving
-  no indication why and no way to recover in-session.
-
-### Fixed
-
+- Claude Code hooks no longer depend on `jq` alone: they read their payloads via
+  `.agents/hooks/hook-input.sh` (`jq`, then `python3`) and branch on its exit
+  code. Previously a host without `jq` had every Bash call denied with no
+  explanation and no in-session way to recover, the `Stop` hook's
+  `stop_hook_active` loop guard silently defeated, and format-on-edit silently
+  disabled. With neither parser present the Bash guard still fails closed, now
+  naming the remedy, and `SessionStart` warns before the first denial.
 - `integrations.numba`: `DevmmEMMPlugin` passes the device pointer as a
   `ctypes.c_void_p`, the only type numba-cuda ≥ 0.30 converts to a driver
   pointer.

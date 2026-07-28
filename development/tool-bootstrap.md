@@ -20,13 +20,14 @@
   patch release for the whole team._
 
 The core library needs **no system-level tools** — it is pure Python (`ctypes`
-is stdlib). Supporting tooling: `make` (task runner) and `jq`. `jq` is
-**required, not optional, when working through Claude Code**: the
-`PreToolUse` Bash hook parses the tool input with it and fails closed, so
-without `jq` every Bash call is denied — including the one that would install
-it. Neither is installed by `uv` or by the session bootstrap; on a bare image
-run `apt-get install -y jq make` (or `brew install jq make`) before starting an
-agent session. **GPU work** requires
+is stdlib). Supporting tooling: `make` (task runner), plus **a JSON parser for
+the Claude Code hooks** — `jq`, or `python3` as the fallback
+([`hook-input.sh`](../.agents/hooks/hook-input.sh) tries `jq` first). Any host
+that can run this project already has `python3`, so this is normally satisfied;
+with neither on PATH the hooks warn at session start and the
+destructive-command guard denies every Bash call until one is installed
+(`apt-get install jq` / `brew install jq`). `make` is not installed by `uv`
+either — on a bare image, `apt-get install -y make`. **GPU work** requires
 the relevant vendor stack on the host, detected at runtime (not installed by
 `uv`): an NVIDIA driver + `libcudart` for CUDA, or a ROCm install +
 `libamdhip64` for ROCm.
