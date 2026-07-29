@@ -10,6 +10,13 @@ and this project adheres to
 
 ### Added
 
+- `tests/test_harness_deny_list.py` pins the verdict of the agent harness's
+  destructive-command guard for 24 command shapes. The guard is template-owned,
+  so `copier update` rewrites it wholesale and a regression would otherwise
+  arrive as a clean, conflict-free update. Nine shapes the current template
+  allows and an earlier one denied are `xfail(strict=True)` against
+  [template#40](https://github.com/grAItools/harness-copier-template/issues/40),
+  so an upstream fix fails the gate as an XPASS rather than passing unnoticed.
 - `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
   suite, with the setup recipe in [`development/testing.md`](development/testing.md#running-the-cuda-gpu-suite-on-hardware).
   First hardware run recorded in [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
@@ -56,6 +63,11 @@ and this project adheres to
   session with no gate having run. `hook-input.sh` now probes `jq` by running
   it, so a `jq` that resolves but is broken falls through to `python3` instead
   of failing the read.
+- The decision-register scan in `development/adr/README.md` used
+  `"$(git merge-base origin/main HEAD)"...HEAD`, which degenerates to
+  `HEAD...HEAD` — reporting "no escalations" — whenever `origin/main` does not
+  resolve. It now uses the three-dot form directly, which resolves the same
+  merge base and exits 128 on a ref it cannot find.
 - `integrations.numba`: `DevmmEMMPlugin` passes the device pointer as a
   `ctypes.c_void_p`, the only type numba-cuda ≥ 0.30 converts to a driver
   pointer.

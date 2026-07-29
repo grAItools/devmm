@@ -76,7 +76,10 @@ Claude Code only). You cannot prompt around the hooks:
   to **install** `uv` if it is missing. The installer adds it
   to your shell profile (so it is on PATH for *new* shells); a hook can't change
   the agent's already-running shells, so the `Stop` hook also exports it onto
-  PATH for the verify gate.
+  PATH for the verify gate. A second `SessionStart` hook probes the payload
+  reader (`printf '{}' | .agents/hooks/hook-input.sh .probe`) and warns on exit
+  1 if it fails — the warning to expect if every Bash call is about to be
+  denied, since the `PreToolUse` guard depends on that same reader.
 - **PostToolUse (`Write|Edit|MultiEdit`)** runs `scripts/fmt-file.sh` on the
   edited file after every write.
 - **PreToolUse (`Bash`)** hard-blocks `rm -rf`, `push --force`, `reset --hard`,

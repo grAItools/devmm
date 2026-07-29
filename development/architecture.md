@@ -66,6 +66,15 @@ external boundaries are:
   effects**; each `install()` returns an `uninstall()`/context manager that
   restores the prior state.
 
+## Distribution boundary
+
+The **wheel** carries `src/devmm` and nothing else — enforced at every gate by
+`tests/test_packaging.py::test_wheel_packages_only_devmm`, alongside the
+bare-venv install that keeps the required-dependency set empty. The **sdist**
+ships the whole repository, so everything under `development/` travels inside
+`devmm-<version>.tar.gz`: repo-internal is not the same as private, and nothing
+here may carry credentials or per-developer paths.
+
 ## Generated code
 
 None — `devmm` has no codegen pipeline. `uv.lock` is the only machine-generated

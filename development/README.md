@@ -3,11 +3,11 @@
 Everything agents and developers need to work on this repo: conventions,
 decisions, and the per-feature work-document lifecycle. This tree is
 **repo-internal**: never rendered to a documentation site, and nothing here is
-part of the public API. It is not secret, though — the sdist ships the whole
-repo, so these files travel with `devmm-<version>.tar.gz` (the *wheel* carries
-`src/devmm` alone, enforced by
-`tests/test_packaging.py::test_wheel_packages_only_devmm`). Write accordingly:
-no credentials, no per-developer paths.
+part of the public API. It is not secret, though — these files ship inside the
+sdist, so write accordingly: no credentials, no per-developer paths. See the
+distribution boundary in [`architecture.md`](architecture.md#distribution-boundary),
+which is where that invariant is recorded; this file is template-owned and a
+`copier update` can revert it.
 
 User-facing documentation lives in `docs/` (kept for that purpose alone, the
 way `src/` is kept for sources) and is written for readers, not rewritten from

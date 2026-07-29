@@ -69,13 +69,22 @@ while burying a real escalation among the quotes. Scan report files, not the
 whole tree:
 
 ```sh
-git diff --unified=0 "$(git merge-base origin/main HEAD)"...HEAD \
+git diff --unified=0 origin/main...HEAD \
   -- 'development/work/*/report.md' | grep -E '^\+.*DECISION-PENDING:'
 ```
 
-The revision range is load-bearing: a bare `git diff` compares the worktree to
-the index, so on a committed branch it inspects nothing and the check passes
-whatever the diff contains.
+The revision range is load-bearing, in two ways. A bare `git diff` compares the
+worktree to the index, so on a committed branch it inspects nothing and the
+check passes whatever the diff contains. And the range must be written as the
+three-dot form above rather than substituting `"$(git merge-base origin/main
+HEAD)"`: three-dot already resolves the merge base, so the two agree whenever
+both work, but they fail differently. A ref that does not resolve — a fresh
+repo before its first push, a shallow CI clone, a fork whose integration branch
+is not `origin/main` — makes the substitution expand to nothing, degenerating
+the range to `HEAD...HEAD`; the scan then finds no markers and is
+indistinguishable from a clean result, which is the one outcome this check must
+never fake. The three-dot form exits 128 with `fatal: bad revision` instead. If
+your integration branch is not `origin/main`, name yours.
 
 The register row is added by the **caller servicing the hand-back** — `/build`
 step 5, which puts the question to the user and appends the row in the same
