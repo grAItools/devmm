@@ -81,11 +81,22 @@ Claude Code only). You cannot prompt around the hooks:
   edited file after every write.
 - **PreToolUse (`Bash`)** hard-blocks `rm -rf`, `push --force`, `reset --hard`,
   `DROP TABLE` (exit 2) via [`.agents/hooks/block-destructive.sh`](../.agents/hooks/block-destructive.sh).
+  The first three are denied only outside quotes — `grep -rn 'rm -rf' .` is a
+  mention and passes, `cd x && rm -rf y` is not and does not — plus a fallback
+  for the string a nested shell *runs*: past the quote a runner opens
+  (`sh -c`, `ssh`, `eval`, `su`) or ahead of a pipe into a shell. A runner
+  elsewhere on the line does not count, so `ssh host uptime && grep -rn 'rm -rf' .`
+  still passes. `DROP TABLE` matches anywhere, quoted or not: SQL has no
+  unquoted form, so a mention of it is denied too. Each deny says which rule
+  fired; it is a text matcher and a backstop against accidents, not a sandbox.
 - **Stop** runs `make verify` before the agent is allowed to stop; a failing
   gate exits 2 and blocks the stop. This is why "done" means "the gate is
-  green". Its skip paths (no JSON parser, `uv` unavailable) exit 1 instead —
-  visible to you, but **non-blocking**, so on a host missing those the session
-  can end without the gate having run. CI is the backstop.
+  green". Two paths exit 1 instead — visible to you, but **non-blocking**:
+  `uv` unavailable skips the gate entirely, and a payload reader that cannot
+  run (no working `jq` or `python3`) still runs the gate but can only *report*
+  a red result, because blocking needs the stop-loop guard that same reader
+  provides. Either way the session can end unverified, so read the stop
+  message; CI is the backstop.
 
 Permissions allowlist the build tool, read-only git (`status/diff/log/show`),
 and `rg/ls/cat/head/tail`; destructive operations are denied.
@@ -119,8 +130,11 @@ OpenCode reads `.opencode/opencode.jsonc`, which sets:
 - **Destructive-bash blocking** uses `permission.bash` deny globs in `*…*`
   (substring) form that mirror `block-destructive.sh`'s patterns (`rm -rf`,
   `push --force`, `reset --hard`, `DROP TABLE`), so `cd x && rm -rf y` is caught.
-  It's glob-not-regex and can't run a custom script, so for richer logic a
-  `.opencode/plugin` with a `tool.execute.before` hook is the optional hardening.
+  It's glob-not-regex and can't run a custom script, so the two **diverge on
+  mentions**: a glob cannot tell a quoted pattern from a command, so OpenCode
+  also denies `grep -rn 'rm -rf' .`, which the script allows. It is the stricter
+  surface; for richer logic a `.opencode/plugin` with a `tool.execute.before`
+  hook is the optional hardening.
 
 | Capability             | Claude Code                              | OpenCode                                   |
 | ---------------------- | ---------------------------------------- | ------------------------------------------ |
@@ -128,7 +142,7 @@ OpenCode reads `.opencode/opencode.jsonc`, which sets:
 | Subagent invocation    | "use the X subagent"                     | `@mention` / auto-delegation (Task tool)   |
 | Auto-format            | `PostToolUse` hook                       | native `formatter`                          |
 | Verify gate            | `Stop` hook (blocking)                   | `/verify` + CI only (no session-end hook)  |
-| Block destructive bash | `PreToolUse` hook (script)                 | `permission.bash` deny (`*…*` substring globs) |
+| Block destructive bash | `PreToolUse` hook (script; quoted mentions pass)                 | `permission.bash` deny (`*…*` globs; mentions denied too) |
 | Path-scoped rules      | `.claude/rules/`                         | _(no equivalent)_                          |
 
 ## Decision guide — which capability for which task

@@ -105,22 +105,36 @@ and include synonyms.
 ## Caveats
 
 - **Copier-managed.** This harness is generated from a Copier template
-  (`gh:grAItools/harness-copier-template`; see `.copier-answers.yml`). Edits to
-  template-owned files (`.claude/settings.json`, `.opencode/opencode.jsonc`,
-  `AGENTS.md`, `.agents/hooks/*`, the managed `.gitignore` block) can be reverted
-  by `copier update`; port durable changes upstream behind a per-agent toggle.
-  Only files the template never ships (`.gemini/settings.json`) are safe.
-  The hook scripts are template-owned: `copier update` has rewritten
-  `ensure-toolchain.sh` and `block-destructive.sh` in place, and `hook-input.sh`
-  arrives from the template.
+  (`gh:grAItools/harness-copier-template`; see `.copier-answers.yml`).
+  Everything under `.agents/` is template-owned — this README, `hooks/*`,
+  `subagents/*`, `commands/*`, `skills/*` — as are `.claude/settings.json`,
+  `.opencode/opencode.jsonc`, `AGENTS.md`, and the managed `.gitignore` block.
+  Edits to any of them can be reverted by `copier update`; port durable changes
+  upstream behind a per-agent toggle. Safe to edit: files you add yourself
+  (e.g. `.gemini/settings.json` from the recipe above) and the files the
+  template hands over on first generation and never rewrites — the root
+  `README.md`, the task-runner file, `scripts/*.sh`,
+  `.github/PULL_REQUEST_TEMPLATE.md`, and the `development/` documents
+  (`architecture.md`, `style.md`, `testing.md`, `glossary.md`,
+  `tool-bootstrap.md`, `harness-usage.md`, `adr/README.md`). Note that
+  `development/README.md` is *not* in that set — it is template-owned.
 - **Symlinks need `core.symlinks=true`.** On Windows checkouts without it, Git
   materializes a symlink as a text file containing the target path; prefer a stub
   there. The repo already relies on symlinks for `.claude/` / `.opencode/`.
 - **Destructive-command deny-list** is canonical in
   [`hooks/block-destructive.sh`](hooks/block-destructive.sh); OpenCode's deny globs
-  are a hand-kept mirror (it cannot call a script).
+  are a hand-kept mirror (it cannot call a script). The script denies an
+  *operation* only where it is not inside quotes, so a read-only mention of one
+  (a search pattern, a fixture, a commit message) is allowed; SQL patterns still
+  match anywhere, quoted or not, since they have no unquoted form. OpenCode's
+  globs cannot express either distinction and deny every mention. The patterns
+  themselves are kept in sync by hand in both places.
 - **Hook payload parsing** is canonical in
   [`hooks/hook-input.sh`](hooks/hook-input.sh): the Claude Code hooks in
   `.claude/settings.json` read their JSON input through it (`jq`, with a
-  `python3` fallback). With neither parser on PATH, the PreToolUse guard fails
-  closed with an explanatory message and SessionStart prints a warning.
+  `python3` fallback; each backend is probed by *running* it, so a `jq` that
+  resolves but cannot run falls through instead of failing the read). With
+  neither parser working, the PreToolUse guard fails closed with an
+  explanatory message, SessionStart warns, and the Stop gate still runs but
+  can only report a red result. Read scalar string or boolean fields: the
+  backends agree on those, not on number spelling (see the script header).

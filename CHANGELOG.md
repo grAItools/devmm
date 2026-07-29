@@ -21,7 +21,8 @@ and this project adheres to
   documentation (`docs/api.md`).
 - `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
   project page as well as on GitHub.
-- Agent harness updated to copier template `v0.7.0`: adds `report.md`
+- Agent harness updated to copier template `v0.7.0-3-g0fa3c56` — the `v0.7.0`
+  release plus the three fixes this adoption prompted upstream. Adds `report.md`
   per work unit, a decision register in
   [`development/adr/README.md`](development/adr/README.md), and a
   [glossary](development/glossary.md). The template's simplification wave drops
@@ -43,6 +44,18 @@ and this project adheres to
   silently defeated, and format-on-edit silently no-opped. The Bash guard now
   fails closed and names the remedy, and `SessionStart` warns when no parser is
   present.
+- `PreToolUse` no longer blocks read-only commands that merely *mention* a
+  deny-listed operation: `rm -rf`, `push --force` and `reset --hard` match only
+  outside quotes, so `grep -rn 'rm -rf' .` passes while `cd x && rm -rf y` is
+  still denied, with a fallback for the string a nested shell runs (`sh -c`,
+  `ssh`, `eval`, `su`, or a pipe into a shell). `DROP TABLE` still matches
+  anywhere — SQL has no unquoted form, so its mention and its use are
+  indistinguishable.
+- The `Stop` gate no longer skips when the hook payload reader fails: it runs
+  `make verify` and reports a red result it cannot block, rather than ending the
+  session with no gate having run. `hook-input.sh` now probes `jq` by running
+  it, so a `jq` that resolves but is broken falls through to `python3` instead
+  of failing the read.
 - `integrations.numba`: `DevmmEMMPlugin` passes the device pointer as a
   `ctypes.c_void_p`, the only type numba-cuda ≥ 0.30 converts to a driver
   pointer.

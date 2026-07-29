@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY.
-_commit: v0.7.0
+_commit: v0.7.0-3-g0fa3c56
 _src_path: https://github.com/grAItools/harness-copier-template.git
 commit_convention: conventional
 copilot_code_review: false

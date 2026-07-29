@@ -22,15 +22,17 @@
 The core library needs **no system-level tools** — it is pure Python (`ctypes`
 is stdlib). Supporting tooling: `make` (task runner), plus **a JSON parser for
 the Claude Code hooks** — `jq`, or `python3` as the fallback
-([`hook-input.sh`](../.agents/hooks/hook-input.sh) tries `jq` first). Any host
-that can run this project already has `python3`, so this is normally satisfied;
-with neither on PATH the hooks warn at session start and the
-destructive-command guard denies every Bash call until one is installed
-(`apt-get install jq` / `brew install jq`). `make` is not installed by `uv`
-either — on a bare image, `apt-get install -y make`. **GPU work** requires
-the relevant vendor stack on the host, detected at runtime (not installed by
-`uv`): an NVIDIA driver + `libcudart` for CUDA, or a ROCm install +
-`libamdhip64` for ROCm.
+([`hook-input.sh`](../.agents/hooks/hook-input.sh) tries `jq` first, probing
+each backend by *running* it, so a `jq` that resolves but cannot run falls
+through to `python3` instead of failing the read). Any host that can run this
+project already has `python3`, so this is normally satisfied; with neither
+working the hooks warn at session start, the destructive-command guard denies
+every Bash call until one is installed (`apt-get install jq` /
+`brew install jq`), and the Stop gate still runs but can only report a red
+result. `make` is not installed by `uv` either — on a bare image,
+`apt-get install -y make`. **GPU work** requires the relevant vendor stack on
+the host, detected at runtime (not installed by `uv`): an NVIDIA driver +
+`libcudart` for CUDA, or a ROCm install + `libamdhip64` for ROCm.
 
 ## Install `uv`
 
