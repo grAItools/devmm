@@ -1,6 +1,6 @@
 [project]
 name = "devmm"
-version = "0.1.0"
+version = "0.1.1"
 description = "Device Memory Manager — a cross-platform tensor memory allocator interface for Python"
 readme = "README.md"
 requires-python = ">=3.12"
