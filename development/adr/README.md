@@ -96,6 +96,7 @@ no marker by construction, and are equally valid.
 |---|---|---|---|---|---|
 | 2026-07-p12-conformance-docs-release.1 | 2026-07-17 | Waive the T2 (CUDA) and T3 (ROCm) hardware gates for the 0.1.0 release; CPU CI plus the fake-api suites stand in. Maintainer sign-off extended the p12 spec's T3-only clause to T2. | accepted | [ADR 0003](0003-gpu-suite-waiver-for-0.1.0.md) | `0900acf` |
 | 2026-07-p12-conformance-docs-release.2 | 2026-07-17 | Coverage thresholds for the release gate: ≥ 90% overall, ≥ 95% on `devmm._core` + `devmm._dlpack`, enforced by the `gate-coverage` CI leg. | accepted | [`development/testing.md`](../testing.md#coverage-targets) | `97cc5c9` |
+| release-0.1.1.1 | 2026-12-25 | Waive the T3 (ROCm) hardware gate for the 0.1.1 release; T2 (CUDA) is met by the recorded manual run. | accepted | [ADR 0004](0004-rocm-suite-waiver-for-0.1.1.md) | `d0998c9` |
 
 (ID = `<feature-slug>.<k>`, e.g. `2026-07-user-auth.1`. Source = the report
 or ADR that raised it. Evidence = the PR/commit that settled it.)

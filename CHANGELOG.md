@@ -14,9 +14,6 @@ and this project adheres to
   destructive-command guard for 24 command shapes. The guard is template-owned,
   so `copier update` rewrites it wholesale and a regression would otherwise
   arrive as a clean, conflict-free update.
-- `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
-  suite, with the setup recipe in [`development/testing.md`](development/testing.md#running-the-cuda-gpu-suite-on-hardware).
-  First hardware run recorded in [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
 
 ### Changed
 
@@ -66,6 +63,22 @@ and this project adheres to
   `HEAD...HEAD` — reporting "no escalations" — whenever `origin/main` does not
   resolve. It now uses the three-dot form directly, which resolves the same
   merge base and exits 128 on a ref it cannot find.
+
+## [0.1.1] - 2026-12-25
+
+- The ROCm (T3) hardware suite is **waived for this release** per
+  [ADR 0004](development/adr/0004-rocm-suite-waiver-for-0.1.1.md): ROCm code paths are
+  still validated only through the fake-API suites. The CUDA (T2) suite has run
+  on hardware.
+
+### Added
+
+- `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
+  suite, with the setup recipe in [`development/testing.md`](development/testing.md#running-the-cuda-gpu-suite-on-hardware).
+  First hardware run recorded in [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
+
+### Fixed
+
 - `integrations.numba`: `DevmmEMMPlugin` passes the device pointer as a
   `ctypes.c_void_p`, the only type numba-cuda ≥ 0.30 converts to a driver
   pointer.
@@ -122,5 +135,6 @@ every allocation as a DLPack ≥ 1.0 producer.
 - Public testing utilities: `devmm.testing.mr_conformance`,
   `devmm.testing.dlpack_conformance`, and `RecordingMemoryResource`.
 
-[Unreleased]: https://github.com/grAItools/devmm/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/grAItools/devmm/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/grAItools/devmm/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/grAItools/devmm/releases/tag/v0.1.0

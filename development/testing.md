@@ -71,6 +71,14 @@ skip-gated behind the `gpu_cuda` marker and opt in with `DEVMM_GPU=cuda`
        pytest tests/test_cuda_gpu.py tests/test_integrations_gpu.py
    ```
 
+With `DEVMM_GPU` set, a consumer library that cannot be imported **fails** the
+tests that need it rather than skipping them, so a run that missed an install
+step cannot report green. GPU tests import their consumers through
+`require_module` (`tests/_gpu_consumers.py`), never `pytest.importorskip`. The
+remaining skips are about capability, not installation: a driver without async
+allocation, a `torch` or `rmm` built for another platform, and the best-effort
+race canary.
+
 Two hardware-only gotchas, both about Numba's JIT toolchain rather than devmm:
 
 - **libnvvm ↔ nvjitlink alignment.** Numba compiles a kernel with `libnvvm`

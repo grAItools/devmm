@@ -24,6 +24,7 @@ from devmm._runtimes.cuda import CudaRuntime
 from devmm.integrations import cupy as integrations_cupy
 from devmm.integrations import numba as integrations_numba
 from devmm.mrs.cuda import CudaRuntimeMemoryResource, CupyAllocatorMemoryResource
+from tests._gpu_consumers import require_module
 
 pytestmark = pytest.mark.gpu_cuda
 
@@ -42,7 +43,7 @@ def stream(runtime: CudaRuntime) -> Stream:
 
 class TestCupyAllocatorMr:
     def test_pool_used_bytes_delta_and_return_to_pool(self, stream: Stream) -> None:
-        cp = pytest.importorskip("cupy")
+        cp = require_module("cupy")
         pool = cp.cuda.MemoryPool()
         mr = CupyAllocatorMemoryResource(pool.malloc, _DEVICE)
         before = pool.used_bytes()
@@ -55,7 +56,7 @@ class TestCupyAllocatorMr:
         assert pool.total_bytes() >= 4096
 
     def test_default_allocator_draws_from_cupys_current_pool(self, stream: Stream) -> None:
-        cp = pytest.importorskip("cupy")
+        cp = require_module("cupy")
         pool = cp.get_default_memory_pool()
         mr = CupyAllocatorMemoryResource(device=_DEVICE)
         before = pool.used_bytes()
@@ -68,7 +69,7 @@ class TestCupyAllocatorMr:
         # CuPy pools cache freed blocks per allocation stream: freeing and
         # re-allocating the same size on the same stream must reuse the
         # cached block, proving the ExternalStream context was current.
-        cp = pytest.importorskip("cupy")
+        cp = require_module("cupy")
         pool = cp.cuda.MemoryPool()
         mr = CupyAllocatorMemoryResource(pool.malloc, _DEVICE)
         stream_a = runtime.create_stream(_DEVICE)
@@ -81,7 +82,7 @@ class TestCupyAllocatorMr:
 
 class TestCupyInstall:
     def test_cupy_arrays_allocate_through_the_installed_mr(self) -> None:
-        cp = pytest.importorskip("cupy")
+        cp = require_module("cupy")
         stats = StatisticsAdaptor(CudaRuntimeMemoryResource(_DEVICE))
         with integrations_cupy.install(stats):
             array = cp.arange(1024, dtype=cp.float32)
@@ -96,8 +97,8 @@ class TestCupyInstall:
 
 class TestNumbaEmm:
     def test_kernel_writes_into_devmm_accounted_memory(self) -> None:
-        numba_cuda = pytest.importorskip("numba.cuda")
-        np = pytest.importorskip("numpy")
+        numba_cuda = require_module("numba.cuda")
+        np = require_module("numpy")
         stats = StatisticsAdaptor(CudaRuntimeMemoryResource(_DEVICE))
         handle = integrations_numba.install()
         try:
@@ -119,7 +120,7 @@ class TestNumbaEmm:
             handle.uninstall()
 
     def test_plugin_passes_numbas_own_memory_test_protocol(self) -> None:
-        pytest.importorskip("numba")
+        require_module("numba")
         env = dict(os.environ, NUMBA_CUDA_MEMORY_MANAGER="devmm.integrations.numba")
         result = subprocess.run(
             [
