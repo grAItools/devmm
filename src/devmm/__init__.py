@@ -39,7 +39,7 @@ from devmm._core.stream import DEFAULT, LEGACY_DEFAULT, PER_THREAD_DEFAULT, Stre
 from devmm._core.tensor import Tensor, empty, empty_like
 from devmm._runtimes._discovery import available_runtimes, runtime_for, runtime_names
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "DEFAULT",

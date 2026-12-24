@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+- The ROCm (T3) hardware suite is **waived for this release** per
+  [ADR 0004](docs/adr/0004-rocm-suite-waiver-for-0.1.1.md): ROCm code paths are
+  still validated only through the fake-API suites. The CUDA (T2) suite has run
+  on hardware.
+
 ### Added
 
 - `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
@@ -72,5 +79,6 @@ every allocation as a DLPack ≥ 1.0 producer.
 - Public testing utilities: `devmm.testing.mr_conformance`,
   `devmm.testing.dlpack_conformance`, and `RecordingMemoryResource`.
 
-[Unreleased]: https://github.com/grAItools/devmm/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/grAItools/devmm/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/grAItools/devmm/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/grAItools/devmm/releases/tag/v0.1.0
