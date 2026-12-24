@@ -8,7 +8,7 @@ and this project adheres to
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-24
+## [0.1.1] - 2026-12-25
 
 - The ROCm (T3) hardware suite is **waived for this release** per
   [ADR 0004](docs/adr/0004-rocm-suite-waiver-for-0.1.1.md): ROCm code paths are

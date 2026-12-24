@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed — needs maintainer sign-off before `v0.1.1` is tagged.
+Accepted — signed off by the grAItools maintainer on 2026-12-25.
 
 ## Context
 
