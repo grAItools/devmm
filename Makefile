@@ -14,21 +14,21 @@ test-all: test  ## Run the full suite (override to add integration/e2e)
 	@echo "test-all: extend this target with integration suites as needed"
 
 # The refleak harness and the shutdown subprocess tests run with dev-mode
-# allocator/warning checks and faulthandler enabled (see docs/testing.md).
+# allocator/warning checks and faulthandler enabled (see development/testing.md).
 test-devmode:  ## Run the suite under PYTHONDEVMODE=1 with faulthandler
 	PYTHONDEVMODE=1 PYTHONFAULTHANDLER=1 uv run --extra test pytest -q
 
-# The CUDA (T2) hardware suite (docs/adr/0003). Install the deps first —
+# The CUDA (T2) hardware suite (development/adr/0003). Install the deps first —
 # `uv pip install '.[test,gpu-test-cuda]'` plus the PyTorch CUDA wheel — then
 # this runs against the live device without re-resolving (`--no-sync` keeps the
 # hand-installed torch/toolchain wheels). CUDA_HOME is cleared so Numba links
 # libnvvm/nvjitlink from the cu12 wheels, not a newer system CUDA. Full setup
-# recipe and rationale: docs/testing.md.
-test-gpu-cuda:  ## Run the CUDA (T2) GPU suite on hardware (deps must be installed; see docs/testing.md)
+# recipe and rationale: development/testing.md.
+test-gpu-cuda:  ## Run the CUDA (T2) GPU suite on hardware (deps must be installed; see development/testing.md)
 	env -u CUDA_HOME -u CUDA_PATH DEVMM_GPU=cuda uv run --no-sync \
 		pytest tests/test_cuda_gpu.py tests/test_integrations_gpu.py
 
-# Coverage thresholds (see docs/testing.md): >= 90% overall, >= 95% on the
+# Coverage thresholds (see development/testing.md): >= 90% overall, >= 95% on the
 # core domain model + DLPack layer. Residual uncovered lines carry reasoned
 # `# pragma: no cover` / exclusions (see pyproject.toml).
 coverage:  ## Enforce the coverage thresholds
@@ -52,16 +52,16 @@ verify:  ## What the agent runs before claiming done
 	@./scripts/verify.sh
 
 # Gates are cumulative, so every gate-N aliases the current full verify gate
-# (see docs/adr/0002-task-runner-make-over-just.md).
+# (see development/adr/0002-task-runner-make-over-just.md).
 gate-%: verify
 	@echo "gate-$*: green"
 
 gate-all: verify  ## Cumulative gate: lint + mypy --strict + tests + packaging
 	@echo "gate-all: green"
 
-# Every release check that runs without GPU hardware (see docs/testing.md);
+# Every release check that runs without GPU hardware (see development/testing.md);
 # the GPU suites run on their own runners
-# (docs/adr/0003-gpu-suite-waiver-for-0.1.0.md).
+# (development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
 release-gate: verify coverage test-devmode  ## Release gate: verify + coverage + dev-mode suite
 	@echo "release-gate: green"
 

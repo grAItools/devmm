@@ -19,6 +19,6 @@ def require_module(name: str) -> Any:
     except ImportError as exc:
         pytest.fail(
             f"the GPU suites require {name!r}, which cannot be imported ({exc}); "
-            "see docs/testing.md for the install recipe",
+            "see development/testing.md for the install recipe",
             pytrace=False,
         )

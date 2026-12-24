@@ -7,8 +7,8 @@
   // bloating AGENTS.md itself.
   "instructions": [
     "AGENTS.md",
-    "docs/architecture.md",
-    "docs/style.md"
+    "development/architecture.md",
+    "development/style.md"
   ],
 
   // Default mode. `build` is the full-access primary; switch to `plan` for
@@ -19,9 +19,19 @@
   // .agents/hooks/block-destructive.sh by hand (OpenCode can't call a script).
   // OpenCode compiles each glob to an anchored regex (`*` -> `.*`), so a leading
   // and trailing `*` is required to match a substring — hence the `*…*` forms
-  // below, which catch the pattern anywhere (e.g. `cd x && rm -rf y`), matching
-  // the script. The trade-off (shared with the script) is that a benign command
-  // merely *mentioning* a pattern is also caught. The allow-list matches
+  // below, which catch the pattern anywhere (e.g. `cd x && rm -rf y`), as the
+  // script does. Same patterns, stricter matching: the script denies them only
+  // outside quotes, so it allows a benign command that merely *mentions* one
+  // (`grep -rn 'rm -rf' .`) while these globs still deny it — a glob cannot
+  // express the distinction. The script's other rule-1 exception is not
+  // expressible here either: `*push --force*` also denies the lease-checked
+  // `--force-with-lease` / `--force-if-includes`, and there is no "not
+  // followed by `-`" glob. Splitting it into end-anchored + followed-by-space
+  // forms under-covers `git push --force;` and `(git push --force)`, and an
+  // allow rule for the lease flags would un-deny compound commands, since
+  // OpenCode resolves overlaps by last matching rule. Denying a safe force
+  // push is the cheaper error here; the script keeps the exception (ADR 0017).
+  // Keep the patterns in sync. The allow-list matches
   // .claude/settings.json: the build tool, read-only git, plus read-only
   // inspection helpers (note: `find` is intentionally not allowed —
   // `find -delete`/`-exec rm` would bypass the deny-list).
@@ -49,11 +59,11 @@
   // We route formatting through the same per-file entry point Claude Code uses
   // (`scripts/fmt-file.sh`) so editor-time formatting is byte-for-byte what the
   // verify gate enforces. "$FILE" is replaced with the edited file's path;
-  // matching is by `extensions`. See docs/harness-usage.md.
+  // matching is by `extensions`. See development/harness-usage.md.
   "formatter": {
     // Disable the built-in formatter for this language so we don't double-format.
     "ruff": { "disabled": true },
-    "devmm-fmt": {
+    "project-fmt": {
       "command": ["sh", "scripts/fmt-file.sh", "$FILE"],
       "extensions": [".py", ".pyi"]
     }

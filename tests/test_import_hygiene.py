@@ -1,5 +1,5 @@
 """Import hygiene: the core dtype/device modules duck-type NumPy and must not
-pull it into `sys.modules` on import (design §3.7; docs/style.md, "never
+pull it into `sys.modules` on import (design §3.7; development/style.md, "never
 import numpy in core"). Checked in a subprocess so the parent test session's
 own imports cannot mask a violation.
 """

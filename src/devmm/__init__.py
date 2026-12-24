@@ -2,7 +2,7 @@
 
 A uniform, pure-Python interface for allocating and managing device memory
 across CPU/CUDA/ROCm, exposing allocations as DLPack >= 1.0 producers.
-See work/devmm-design.md for the full architecture.
+See development/devmm-design.md for the full architecture.
 
 This module holds the public re-exports only (design §2): the factories
 (`empty`, `empty_like`), the domain model (`Device`, `Stream`, `Tensor`,

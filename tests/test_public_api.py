@@ -5,7 +5,7 @@ The snapshots map every name in `devmm.__all__` — and in the public
 memory resources and bridges from — to its call signature (for callables
 and classes) or its type name (for everything else). Growing or changing
 the surface requires a matching change in the design doc
-(`work/devmm-design.md`) before a snapshot is updated.
+(`development/devmm-design.md`) before a snapshot is updated.
 """
 
 from __future__ import annotations

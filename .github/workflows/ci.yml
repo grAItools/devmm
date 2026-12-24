@@ -12,7 +12,7 @@
 #
 # GPU (T2/T3) jobs are pending dedicated runners; the suites exist under the
 # `gpu_cuda`/`gpu_rocm` markers and are opt-in via DEVMM_GPU (see
-# docs/adr/0003-gpu-suite-waiver-for-0.1.0.md).
+# development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
 name: CI
 
 on:

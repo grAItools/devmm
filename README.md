@@ -7,8 +7,12 @@ allocation strategies, and exposes every allocation as a zero-copy
 **DLPack ≥ 1.0** producer consumable by any Array-API library (NumPy, CuPy,
 PyTorch, JAX). Zero required dependencies; `ctypes` only.
 
-The authoritative design is [`work/devmm-design.md`](work/devmm-design.md);
-the API reference with executable examples is [`docs/api.md`](docs/api.md).
+The authoritative design is
+[`development/devmm-design.md`](https://github.com/grAItools/devmm/blob/main/development/devmm-design.md);
+the API reference with executable examples is
+[`docs/api.md`](https://github.com/grAItools/devmm/blob/main/docs/api.md).
+(Absolute links: this file is also the PyPI project page, where relative
+in-repo paths do not resolve.)
 
 ## Usage
 
@@ -78,8 +82,8 @@ This repository follows the **agent-agnostic harness** convention:
   stanzas (skills, subagents, slash commands, hooks).
 - Shared agent assets (skills, subagents, and slash commands) live under
   `.agents/` and are symlinked into `.claude/` and `.opencode/`.
-- Per-feature specs go under `work/<YYYY-MM>-<slug>/`.
-- Architecture decisions are in `docs/adr/` (Michael Nygard format, append-only).
+- Per-feature specs go under `development/work/<YYYY-MM>-<slug>/`.
+- Architecture decisions are in `development/adr/` (Michael Nygard format, append-only).
 
 See `AGENTS.md` for the full conventions.
 
