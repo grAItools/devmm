@@ -18,6 +18,7 @@ from devmm._runtimes._gpulib import rmm_module_platform
 from devmm._runtimes.base import CopyKind
 from devmm._runtimes.rocm import HipRuntime
 from devmm.mrs.rocm import HipmmMemoryResource, HipRuntimeMemoryResource
+from tests._gpu_consumers import require_module
 
 pytestmark = pytest.mark.gpu_rocm
 
@@ -43,7 +44,7 @@ def gpu_mr(request: pytest.FixtureRequest, runtime: HipRuntime) -> DeviceMemoryR
         if not mr.stream_ordered:
             pytest.skip("driver does not support hipMallocAsync")
         return mr
-    rmm = pytest.importorskip("rmm")
+    rmm = require_module("rmm")
     if rmm_module_platform(rmm) != "rocm":
         pytest.skip("the installed rmm module does not target ROCm (design §4.2)")
     return HipmmMemoryResource(rmm.mr.HipMemoryResource(), _DEVICE)
@@ -147,8 +148,8 @@ class TestDlpackRoundTrips:
     def test_cupy_round_trip_is_zero_copy(
         self, runtime: HipRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        cp = pytest.importorskip("cupy")
-        np = pytest.importorskip("numpy")
+        cp = require_module("cupy")
+        np = require_module("numpy")
         t = empty((3, 5), "float32", device=_DEVICE, mr=gpu_mr, stream=stream, layout=RowMajor())
         expected = np.arange(15, dtype=np.float32).reshape(3, 5)
         _write(runtime, stream, t.buffer.ptr, expected.tobytes())
@@ -163,8 +164,8 @@ class TestDlpackRoundTrips:
     def test_cupy_round_trip_with_padded_strides(
         self, runtime: HipRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        cp = pytest.importorskip("cupy")
-        np = pytest.importorskip("numpy")
+        cp = require_module("cupy")
+        np = require_module("numpy")
         layout = Aligned(RowMajor(), unit_stride_alignment=128, base_alignment=256)
         t = empty((4, 3), "float32", device=_DEVICE, mr=gpu_mr, stream=stream, layout=layout)
         assert t.layout.strides == (32, 1)
@@ -179,8 +180,8 @@ class TestDlpackRoundTrips:
     def test_torch_round_trip_with_padded_strides(
         self, runtime: HipRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        torch = pytest.importorskip("torch")
-        np = pytest.importorskip("numpy")
+        torch = require_module("torch")
+        np = require_module("numpy")
         # PyTorch-ROCm reports availability through the `cuda` namespace
         # (`torch.version.hip` names the actual platform).
         if not torch.cuda.is_available() or torch.version.hip is None:

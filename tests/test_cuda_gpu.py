@@ -19,6 +19,7 @@ from devmm._core.stream import Stream
 from devmm._runtimes.base import CopyKind
 from devmm._runtimes.cuda import CudaRuntime
 from devmm.mrs.cuda import CudaRuntimeMemoryResource, RmmMemoryResource
+from tests._gpu_consumers import require_module
 
 pytestmark = pytest.mark.gpu_cuda
 
@@ -44,7 +45,7 @@ def gpu_mr(request: pytest.FixtureRequest, runtime: CudaRuntime) -> DeviceMemory
         if not mr.stream_ordered:
             pytest.skip("driver does not support cudaMallocAsync")
         return mr
-    rmm = pytest.importorskip("rmm")
+    rmm = require_module("rmm")
     return RmmMemoryResource(rmm.mr.CudaMemoryResource(), _DEVICE)
 
 
@@ -146,8 +147,8 @@ class TestDlpackRoundTrips:
     def test_cupy_round_trip_is_zero_copy(
         self, runtime: CudaRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        cp = pytest.importorskip("cupy")
-        np = pytest.importorskip("numpy")
+        cp = require_module("cupy")
+        np = require_module("numpy")
         t = empty((3, 5), "float32", device=_DEVICE, mr=gpu_mr, stream=stream, layout=RowMajor())
         expected = np.arange(15, dtype=np.float32).reshape(3, 5)
         _write(runtime, stream, t.buffer.ptr, expected.tobytes())
@@ -162,8 +163,8 @@ class TestDlpackRoundTrips:
     def test_cupy_round_trip_with_padded_strides(
         self, runtime: CudaRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        cp = pytest.importorskip("cupy")
-        np = pytest.importorskip("numpy")
+        cp = require_module("cupy")
+        np = require_module("numpy")
         layout = Aligned(RowMajor(), unit_stride_alignment=128, base_alignment=256)
         t = empty((4, 3), "float32", device=_DEVICE, mr=gpu_mr, stream=stream, layout=layout)
         assert t.layout.strides == (32, 1)
@@ -178,8 +179,8 @@ class TestDlpackRoundTrips:
     def test_torch_round_trip_with_padded_strides(
         self, runtime: CudaRuntime, gpu_mr: DeviceMemoryResource, stream: Stream
     ) -> None:
-        torch = pytest.importorskip("torch")
-        np = pytest.importorskip("numpy")
+        torch = require_module("torch")
+        np = require_module("numpy")
         if not torch.cuda.is_available():
             pytest.skip("torch built without CUDA")
         layout = Aligned(RowMajor(), unit_stride_alignment=128, base_alignment=256)
@@ -215,7 +216,7 @@ void slow_fill(float* data, unsigned long long n, float value) {
 def _run_canary(runtime: CudaRuntime, cp: Any) -> bool:
     """Producer fills on stream A; consumer imports via `__dlpack__(stream=B)`
     and sums on B. True iff every element was observed as filled."""
-    np = pytest.importorskip("numpy")
+    np = require_module("numpy")
     n = 1 << 22
     producer = runtime.create_stream(_DEVICE)
     mr = CudaRuntimeMemoryResource(_DEVICE, api=runtime.api)
@@ -239,14 +240,14 @@ def _run_canary(runtime: CudaRuntime, cp: Any) -> bool:
 
 
 def test_stream_race_canary_is_ordered_with_the_handoff(runtime: CudaRuntime) -> None:
-    cp = pytest.importorskip("cupy")
+    cp = require_module("cupy")
     assert _run_canary(runtime, cp)
 
 
 def test_stream_race_canary_can_misorder_without_the_handoff(
     runtime: CudaRuntime, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    cp = pytest.importorskip("cupy")
+    cp = require_module("cupy")
     monkeypatch.setattr(
         CudaRuntime, "make_stream_wait", lambda self, consumer_handle, producer: None
     )
@@ -277,7 +278,7 @@ def _allocation_counts(adaptor: Any) -> dict[str, int]:
 def test_rmm_pool_statistics_agree_with_statistics_adaptor(
     runtime: CudaRuntime, stream: Stream
 ) -> None:
-    rmm = pytest.importorskip("rmm")
+    rmm = require_module("rmm")
     upstream = rmm.mr.StatisticsResourceAdaptor(
         rmm.mr.PoolMemoryResource(rmm.mr.CudaMemoryResource(), initial_pool_size=1 << 24)
     )
