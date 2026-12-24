@@ -13,10 +13,7 @@ and this project adheres to
 - `tests/test_harness_deny_list.py` pins the verdict of the agent harness's
   destructive-command guard for 24 command shapes. The guard is template-owned,
   so `copier update` rewrites it wholesale and a regression would otherwise
-  arrive as a clean, conflict-free update. Nine shapes the current template
-  allows and an earlier one denied are `xfail(strict=True)` against
-  [template#40](https://github.com/grAItools/harness-copier-template/issues/40),
-  so an upstream fix fails the gate as an XPASS rather than passing unnoticed.
+  arrive as a clean, conflict-free update.
 - `gpu-test-cuda` extra and `make test-gpu-cuda` to run the CUDA (T2) hardware
   suite, with the setup recipe in [`development/testing.md`](development/testing.md#running-the-cuda-gpu-suite-on-hardware).
   First hardware run recorded in [ADR 0003](development/adr/0003-gpu-suite-waiver-for-0.1.0.md).
@@ -28,8 +25,8 @@ and this project adheres to
   documentation (`docs/api.md`).
 - `README.md`: links to in-repo files are absolute, so they resolve on the PyPI
   project page as well as on GitHub.
-- Agent harness updated to copier template `v0.7.0-3-g0fa3c56` — the `v0.7.0`
-  release plus the three fixes this adoption prompted upstream. Adds `report.md`
+- Agent harness updated to copier template `v0.7.0-5-gcd408a9` — the `v0.7.0`
+  release plus the five fixes this adoption prompted upstream. Adds `report.md`
   per work unit, a decision register in
   [`development/adr/README.md`](development/adr/README.md), and a
   [glossary](development/glossary.md). The template's simplification wave drops
@@ -38,8 +35,8 @@ and this project adheres to
   their subagent files leaving `design-principles` as the only skill, and
   replaces the per-type hand-back markers with one `HANDBACK(<kind>):`
   convention.
-- `development/tool-bootstrap.md`: records the Claude Code hooks' JSON-parser
-  requirement — `jq`, or `python3` as the fallback.
+- The Claude Code Bash guard requires `python3` on `PATH` and denies every Bash
+  call without it; `jq` is optional. See `development/tool-bootstrap.md`.
 
 ### Fixed
 
@@ -54,8 +51,9 @@ and this project adheres to
 - `PreToolUse` no longer blocks read-only commands that merely *mention* a
   deny-listed operation: `rm -rf`, `push --force` and `reset --hard` match only
   outside quotes, so `grep -rn 'rm -rf' .` passes while `cd x && rm -rf y` is
-  still denied, with a fallback for the string a nested shell runs (`sh -c`,
-  `ssh`, `eval`, `su`, or a pipe into a shell). `DROP TABLE` still matches
+  still denied. The string a nested shell runs (`sh -c`, `ssh`, `eval`, `su`, or
+  a pipe into a shell) is held to the same rules, and `push --force-with-lease`
+  is allowed. `DROP TABLE` still matches
   anywhere — SQL has no unquoted form, so its mention and its use are
   indistinguishable.
 - The `Stop` gate no longer skips when the hook payload reader fails: it runs

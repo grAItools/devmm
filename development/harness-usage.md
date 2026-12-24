@@ -85,13 +85,17 @@ Claude Code only). You cannot prompt around the hooks:
 - **PreToolUse (`Bash`)** hard-blocks `rm -rf`, `push --force`, `reset --hard`,
   `DROP TABLE` (exit 2) via [`.agents/hooks/block-destructive.sh`](../.agents/hooks/block-destructive.sh).
   The first three are denied only outside quotes — `grep -rn 'rm -rf' .` is a
-  mention and passes, `cd x && rm -rf y` is not and does not — plus a fallback
-  for the string a nested shell *runs*: past the quote a runner opens
-  (`sh -c`, `ssh`, `eval`, `su`) or ahead of a pipe into a shell. A runner
+  mention and passes, `cd x && rm -rf y` is not and does not. The string another
+  shell will *run* is held to the same rules: a runner's argument (`sh -c`,
+  `ssh`, `eval`, `su`), or anything ahead of a pipe into a shell. A runner
   elsewhere on the line does not count, so `ssh host uptime && grep -rn 'rm -rf' .`
-  still passes. `DROP TABLE` matches anywhere, quoted or not: SQL has no
-  unquoted form, so a mention of it is denied too. Each deny says which rule
-  fired; it is a text matcher and a backstop against accidents, not a sandbox.
+  still passes. A command that mentions an operation *and* runs a shell on a
+  file (`grep 'rm -rf' notes.txt && sh build.sh`) is denied; split it into two
+  calls. `push --force-with-lease` is allowed. `DROP TABLE` matches anywhere,
+  quoted or not: SQL has no unquoted form, so a mention of it is denied too. The
+  matcher runs on `python3` and denies every Bash call without it. Each deny
+  says which rule fired; it is a text matcher and a backstop against accidents,
+  not a sandbox. A `SessionStart` self-test warns if the script is damaged.
 - **Stop** runs `make verify` before the agent is allowed to stop; a failing
   gate exits 2 and blocks the stop. This is why "done" means "the gate is
   green". Two paths exit 1 instead — visible to you, but **non-blocking**:

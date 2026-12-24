@@ -20,16 +20,15 @@
   patch release for the whole team._
 
 The core library needs **no system-level tools** — it is pure Python (`ctypes`
-is stdlib). Supporting tooling: `make` (task runner), plus **a JSON parser for
-the Claude Code hooks** — `jq`, or `python3` as the fallback
-([`hook-input.sh`](../.agents/hooks/hook-input.sh) tries `jq` first, probing
-each backend by *running* it, so a `jq` that resolves but cannot run falls
-through to `python3` instead of failing the read). Any host that can run this
-project already has `python3`, so this is normally satisfied; with neither
-working the hooks warn at session start, the destructive-command guard denies
-every Bash call until one is installed (`apt-get install jq` /
-`brew install jq`), and the Stop gate still runs but can only report a red
-result. `make` is not installed by `uv` either — on a bare image,
+is stdlib). Supporting tooling: `make` (task runner), plus **`python3` on
+`PATH` for the Claude Code hooks**. The destructive-command guard
+([`block-destructive.sh`](../.agents/hooks/block-destructive.sh)) runs on it and
+denies every Bash call until it is installed (`apt-get install python3` /
+`xcode-select --install`); an interpreter that `uv` manages does not count
+unless it is on `PATH` as `python3`. `jq` is optional:
+[`hook-input.sh`](../.agents/hooks/hook-input.sh) reads the hook payloads with
+it when it works and is 1.5 or newer, and falls back to `python3` otherwise.
+`make` is not installed by `uv` either — on a bare image,
 `apt-get install -y make`. **GPU work** requires the relevant vendor stack on
 the host, detected at runtime (not installed by `uv`): an NVIDIA driver +
 `libcudart` for CUDA, or a ROCm install + `libamdhip64` for ROCm.
